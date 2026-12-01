@@ -560,9 +560,10 @@ footer.site-foot{background:#0E0B1A;color:#B9B3D6;padding:72px 0 48px;border-top
 /* mobile fix: eyebrow not hidden by section Mochi, smaller sticky CTA */
 @media (max-width:900px){
   :has(> .sec-mochi) > .eyebrow{padding-right:110px;position:relative;z-index:3}
-  .sec-mochi{top:-14px}
+  .sec-mochi{top:34px;width:84px}
 }
 @media (max-width:900px){
   .sticky-cta{left:auto;right:14px;bottom:14px}
-  .sticky-cta .btn{width:auto;padding:9px 16px;font-size:14px;border-radius:999px}
+  .sticky-cta .btn{width:auto!important;padding:8px 14px;font-size:13px;border-radius:999px;min-height:0}
 }
+@media (max-width:900px){.sticky-cta{left:auto!important;right:14px!important;bottom:14px!important}}
