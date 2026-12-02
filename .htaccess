@@ -1,0 +1,22 @@
+# Clean URLs: /services serves services.html, old .html links redirect to the clean address
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+
+# /index.html -> /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?#] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# /page.html -> /page (keeps the query string)
+RewriteCond %{THE_REQUEST} \s/+([^\s?]+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# /page/ -> /page
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# /page -> page.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([^/.]+)$ $1.html [L]
