@@ -633,3 +633,28 @@ footer.site-foot{background:#0E0B1A;color:#B9B3D6;padding:72px 0 48px;border-top
 
 /* Press start label in brand violet */
 .cta h2::before{color:#9C8BFF}
+
+/* Mochi free-audit popup */
+.mp{position:fixed;right:18px;bottom:0;z-index:60;width:120px;height:150px;pointer-events:none}
+.mp-mochi{position:absolute;right:0;bottom:-6px;width:120px;display:block;transform:translateY(120%);transition:transform .55s cubic-bezier(.3,1.5,.5,1);pointer-events:auto}
+.mp.on .mp-mochi{transform:none}
+.mp-mochi .mochi{width:100%;height:auto;overflow:visible;display:block}
+.mp .f-sad{display:none}.mp.sad .f-sad{display:inline}.mp.sad .f-happy{display:none}
+.mp .mp-arm{transform-box:fill-box;transform-origin:0% 100%;transition:transform .5s}
+.mp.sad .mp-arm{transform:rotate(50deg)}
+.mp .f-tear{animation:mp-tear 1.2s ease-in infinite}
+@keyframes mp-tear{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(18px);opacity:0}}
+.mp-bubble{position:absolute;right:58px;top:-6px;display:flex;align-items:center;min-height:42px;padding:0 14px;background:#5B3DF5;color:#fff;border-radius:14px 14px 4px 14px;font:700 15px/1 "Space Grotesk",Inter,sans-serif;white-space:nowrap;text-decoration:none;box-shadow:0 10px 28px rgba(91,61,245,.45);opacity:0;transform:scale(.6) translateY(10px);transform-origin:100% 100%;transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.mp.talk .mp-bubble{opacity:1;transform:none;pointer-events:auto}
+.mp.sad .mp-bubble{background:#2A2150;box-shadow:none}
+.mp-bubble:hover{background:#4A2EE0}
+.mp-bubble:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mp-caret{display:inline-block;width:2px;height:17px;background:#E9FF6B;margin-left:3px;animation:blink 1s steps(1) infinite}
+.mp-text:empty+.mp-caret{margin-left:0}
+.mp-x{position:absolute;right:0;top:44px;width:22px;height:22px;border-radius:50%;border:1px solid #3A2F66;background:#171230;color:#C9C3E3;font-size:14px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.mp.on .mp-x{opacity:.8;pointer-events:auto}
+.mp-x:hover{opacity:1;color:#fff}
+.mp.still .mp-mochi,.mp.still .mp-bubble{transition:none}
+@media (max-width:900px){.mp{right:10px;transform:scale(.8);transform-origin:100% 100%}body.mp-on .sticky-cta{opacity:0;pointer-events:none}.sticky-cta{transition:opacity .3s}}
+@media print{.mp{display:none}}
+.mp-bubble{top:16px}
