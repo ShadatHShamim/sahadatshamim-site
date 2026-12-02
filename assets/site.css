@@ -626,3 +626,6 @@ footer.site-foot{background:#0E0B1A;color:#B9B3D6;padding:72px 0 48px;border-top
 /* latest: newest first; Latest badge on every card on laptop, only newest below that */
 @media(min-width:901px){.la-grid .la-card{order:0!important}}
 @media(max-width:900px){.la-grid .la-card:nth-child(n+2) .la-badge{display:none}}
+
+/* who: top 3 sectors on home; tablet keeps the 3rd card full width */
+@media (min-width:601px) and (max-width:900px){.who-grid .who-card:nth-child(3):last-child{grid-column:1/-1}}
