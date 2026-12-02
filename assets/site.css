@@ -603,3 +603,22 @@ footer.site-foot{background:#0E0B1A;color:#B9B3D6;padding:72px 0 48px;border-top
 .la-body{margin-top:0;flex:1}
 .la-meta{margin-top:auto}
 @media(max-width:600px){.la-card{min-height:0}}
+
+/* latest: author link, layout per device */
+.la-card{position:relative}
+.la-link{position:absolute;inset:0;z-index:3;border-radius:14px}
+.la-link:focus-visible{outline:3px solid #9C8BFF;outline-offset:2px}
+.la-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.la-author{position:relative;z-index:4;color:#C9BEFF;text-decoration:none;font-size:13px}
+.la-author:before{content:"·";color:#5B5B80;margin-right:10px}
+.la-author:hover{color:#fff;text-decoration:underline}
+.la-badge{z-index:4}
+@media(min-width:901px){.la-grid .la-card:nth-child(1){order:3}.la-grid .la-card:nth-child(2){order:2}.la-grid .la-card:nth-child(3){order:1}}
+@media(max-width:600px){.la-grid .la-card:nth-child(n+2){display:none!important}}
+/* latest: fix stacking so author link is clickable, cleaner author line */
+.la-body{z-index:auto}
+.la-link{z-index:2}
+.la-badge{z-index:3}
+.la-meta{flex-direction:column;align-items:flex-start;gap:8px}
+.la-author{z-index:3;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.la-author:before{content:"";margin:0;width:22px;height:22px;border-radius:50%;background:#EFEBFF url(logo-mochi.svg) center/16px no-repeat}
