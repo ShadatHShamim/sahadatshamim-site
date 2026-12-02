@@ -670,3 +670,5 @@ footer.site-foot{background:#0E0B1A;color:#B9B3D6;padding:72px 0 48px;border-top
 /* hero: both buttons same size */
 @media (min-width:521px){.hero .btns{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr}}
 @media (max-width:520px){.hero .btns{display:grid;grid-template-columns:1fr}.hero .btns .btn{width:100%}}
+.hero .btns .btn{white-space:nowrap}
+@media (min-width:521px) and (max-width:1180px){.hero .btns{grid-auto-flow:row}}
