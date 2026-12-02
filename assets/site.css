@@ -658,3 +658,9 @@ footer.site-foot{background:#0E0B1A;color:#B9B3D6;padding:72px 0 48px;border-top
 @media (max-width:900px){.mp{right:10px;transform:scale(.8);transform-origin:100% 100%}body.mp-on .sticky-cta{opacity:0;pointer-events:none}.sticky-cta{transition:opacity .3s}}
 @media print{.mp{display:none}}
 .mp-bubble{top:16px}
+/* Mochi popup: middle of the right side, slides in from the right */
+.mp{top:50%;bottom:auto;right:14px;margin-top:-75px}
+.mp-mochi{bottom:0;transform:translateX(140%) rotate(20deg);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.mp.on .mp-mochi{transform:none}
+@media (max-width:900px){.mp{right:6px;transform:scale(.8);transform-origin:100% 50%}}
+@media (max-width:900px){.mp{top:auto;bottom:0;margin-top:0;transform-origin:100% 100%}.mp-mochi{bottom:-6px}}
