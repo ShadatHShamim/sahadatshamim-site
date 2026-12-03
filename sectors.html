@@ -35,6 +35,13 @@
 .sec-card > p{color:var(--muted);font-size:15px;margin-top:6px}
 .tags-list{list-style:none;margin:18px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
 .tags-list li{font-size:14px;padding:7px 12px;border-radius:999px;background:var(--ink3);color:var(--text);display:inline-flex;align-items:center;gap:8px}
+.tags-list{flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
+.tags-list li{cursor:default;transition:background .2s,color .2s,transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.tags-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--neon);opacity:.45;flex:0 0 6px;transition:opacity .2s,transform .2s}
+.tags-list li:hover{background:var(--neon);color:#fff;transform:translateX(6px);box-shadow:0 6px 16px rgba(91,61,245,.28);animation:tag-wiggle .45s ease}
+.tags-list li:hover::before{background:#fff;opacity:1;transform:scale(1.3)}
+@keyframes tag-wiggle{0%{transform:translateX(0)}35%{transform:translateX(8px) rotate(-2deg)}65%{transform:translateX(5px) rotate(1.5deg)}100%{transform:translateX(6px) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.tags-list li:hover{animation:none}}
 .tags-list li.proven{background:var(--neon-soft);color:#3A22C9;font-weight:600}
 .tags-list li.proven span{font-family:"Press Start 2P",monospace;font-size:7px;background:var(--neon);color:#fff;padding:4px 5px;border-radius:4px;font-weight:400}
 .sec-cta{text-align:center;padding:24px 0 96px}
