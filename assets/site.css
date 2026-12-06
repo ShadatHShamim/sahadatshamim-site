@@ -684,3 +684,4 @@ footer.site-foot{background:#0E0B1A;color:#B9B3D6;padding:72px 0 48px;border-top
 @keyframes card-stars{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .testis .stars{transform-origin:left center}
 @media (prefers-reduced-motion:reduce){.services .card,.who-card,.testis .card{transition:none}.services .card:hover,.who-card:hover,.testis .card:hover{animation:none;transform:none}.testis .card:hover .stars{animation:none}}
+/* auto-deploy check 20261206 */
