@@ -672,3 +672,15 @@ footer.site-foot{background:#0E0B1A;color:#B9B3D6;padding:72px 0 48px;border-top
 @media (max-width:520px){.hero .btns{display:grid;grid-template-columns:1fr}.hero .btns .btn{width:100%}}
 .hero .btns .btn{white-space:nowrap}
 @media (min-width:521px) and (max-width:1180px){.hero .btns{grid-auto-flow:row}}
+
+/* Card hover: lift + gentle wiggle (services, who I work with, reviews) */
+.services .card,.who-card,.testis .card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;will-change:transform}
+@keyframes card-wiggle{0%{transform:translateY(-8px) rotate(0)}25%{transform:translateY(-8px) rotate(-1deg)}50%{transform:translateY(-8px) rotate(.8deg)}75%{transform:translateY(-8px) rotate(-.4deg)}100%{transform:translateY(-8px) rotate(0)}}
+@media (hover:hover){
+.services .card:hover,.who-card:hover,.testis .card:hover{transform:translateY(-8px);border-color:#5B3DF5;box-shadow:0 18px 40px -18px rgba(91,61,245,.45);animation:card-wiggle .6s ease-in-out}
+.who-card:hover li svg{transform:scale(1.2);transition:transform .2s}
+.testis .card:hover .stars{animation:card-stars .6s ease-in-out}
+}
+@keyframes card-stars{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.testis .stars{transform-origin:left center}
+@media (prefers-reduced-motion:reduce){.services .card,.who-card,.testis .card{transition:none}.services .card:hover,.who-card:hover,.testis .card:hover{animation:none;transform:none}.testis .card:hover .stars{animation:none}}
