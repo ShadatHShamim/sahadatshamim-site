@@ -137,9 +137,9 @@ a.side-card:hover{border-color:var(--neon);transform:translateY(-2px)}
   </form>
 
   <aside class="side" aria-label="Other ways to reach me">
-    <a class="side-card" href="mailto:shamim@sahadatshamim.com?subject=Free%20social%20media%20audit">
+    <a class="side-card" href="mailto:sahadat@sahadatshamim.com?subject=Free%20social%20media%20audit">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
-      <span><small>Email</small><b>shamim@sahadatshamim.com</b><p>Best for audits, proposals and files.</p></span>
+      <span><small>Email</small><b>sahadat@sahadatshamim.com</b><p>Best for audits, proposals and files.</p></span>
     </a>
     <a class="side-card" href="https://wa.me/8801626563040?text=Hi%20Shamim%2C%20I%27d%20like%20a%20free%20social%20media%20audit." target="_blank" rel="noopener">
       <span class="ic wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg></span>
@@ -176,7 +176,7 @@ a.side-card:hover{border-color:var(--neon);transform:translateY(-2px)}
         <p class="fhead">Based in</p>
         <p class="finfo">Dhaka, Bangladesh<br>Working with clients in the US, UK, Canada and more</p>
         <p class="fhead">Get in touch</p>
-        <p class="finfo"><a href="mailto:shamim@sahadatshamim.com">shamim@sahadatshamim.com</a><br><a href="https://wa.me/8801626563040" target="_blank" rel="noopener">WhatsApp: +880 1626 563040</a></p>
+        <p class="finfo"><a href="mailto:sahadat@sahadatshamim.com">sahadat@sahadatshamim.com</a><br><a href="https://wa.me/8801626563040" target="_blank" rel="noopener">WhatsApp: +880 1626 563040</a></p>
         <div class="fbadges"><span>Top Rated on Upwork</span><span>10 years in social media</span></div>
       </div>
       <div class="fcol"><p class="fhead">Services</p><ul><li><a href="/contact?service=Content%20strategy%20and%20calendar#contact-form">Content strategy and calendar</a></li><li><a href="/contact?service=Posts%20and%20graphics#contact-form">Posts and graphics</a></li><li><a href="/contact?service=Reels%20and%20short%20videos#contact-form">Reels and short videos</a></li><li><a href="/contact?service=Community%20and%20DMs#contact-form">Community and DMs</a></li><li><a href="/contact?service=Paid%20media#contact-form">Paid media</a></li><li><a href="/contact?service=Google%20Maps%20and%20local%20visibility#contact-form">Google Maps and local visibility</a></li><li><a href="/contact?service=Monthly%20reports#contact-form">Monthly reports</a></li></ul></div>
@@ -208,8 +208,8 @@ form.addEventListener('submit',async e=>{
   const data=Object.fromEntries(new FormData(form));
   if(data.access_key.startsWith('YOUR_')){
     const body=`Name: ${data.name}%0D%0AEmail: ${data.email}%0D%0ABusiness: ${data.brand} (${data.type})%0D%0ALink: ${data.link}%0D%0ANeed: ${data.need}%0D%0ABudget: ${data.budget||'-'}%0D%0A%0D%0A${encodeURIComponent(data.message||'')}`;
-    window.location.href=`mailto:shamim@sahadatshamim.com?subject=${encodeURIComponent('Free social media audit: '+data.brand)}&body=${body}`;
-    show('ok','Your email app should open with your details filled in. If it does not, email shamim@sahadatshamim.com directly.');
+    window.location.href=`mailto:sahadat@sahadatshamim.com?subject=${encodeURIComponent('Free social media audit: '+data.brand)}&body=${body}`;
+    show('ok','Your email app should open with your details filled in. If it does not, email sahadat@sahadatshamim.com directly.');
     return;
   }
   data.subject='New audit request: '+(data.brand||data.name);
@@ -218,8 +218,8 @@ form.addEventListener('submit',async e=>{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     const j=await r.json();
     if(j.success){form.reset();show('ok','Thanks! Your request is in. I\'ll reply within 24 hours on business days.');openTy();}
-    else show('err','Something went wrong. Please email shamim@sahadatshamim.com or message me on WhatsApp.');
-  }catch(err){show('err','Could not send right now. Please email shamim@sahadatshamim.com or message me on WhatsApp.');}
+    else show('err','Something went wrong. Please email sahadat@sahadatshamim.com or message me on WhatsApp.');
+  }catch(err){show('err','Could not send right now. Please email sahadat@sahadatshamim.com or message me on WhatsApp.');}
   btn.disabled=false;btn.textContent='Send my request';
 });
 }
