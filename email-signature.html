@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Email signature · Sahadat</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo-mochi.svg">
+<style>
+body{margin:0;background:#F6F5F1;color:#141414;font:16px/1.55 Inter,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 60px}
+h1{font:700 28px/1.2 Arial,sans-serif;margin:0 0 6px}
+.muted{color:#5B5B66;margin:0 0 24px}
+.box{background:#fff;border:1px solid #E4E1EE;border-radius:14px;padding:28px;overflow-x:auto}
+.btn{display:inline-block;margin-top:18px;background:#5B3DF5;color:#fff;border:0;border-radius:10px;padding:13px 20px;font:600 16px Arial,sans-serif;cursor:pointer}
+.btn:focus-visible{outline:3px solid #9C8BFF;outline-offset:2px}
+#ok{margin-left:12px;color:#1F8A4C;font-weight:600}
+ol{padding-left:20px;color:#3B3B45}ol li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Email signature</h1>
+  <p class="muted">For shamim@sahadatshamim.com. Press the button, then paste into the signature box in Hostinger Webmail.</p>
+
+  <div class="box">
+<!-- SIGNATURE START -->
+<table id="sig" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#141414">
+  <tr>
+    <td valign="top" style="padding:2px 16px 0 0">
+      <a href="https://sahadatshamim.com" target="_blank"><img src="https://sahadatshamim.com/assets/email/mochi-signature.png" alt="Sahadat" width="64" height="59" style="display:block;border:0;width:64px;height:59px"></a>
+    </td>
+    <td valign="top" style="border-left:2px solid #5B3DF5;padding:0 0 0 16px">
+      <div style="font-size:16px;line-height:20px;font-weight:bold;color:#141414">Sahadat Hossain Shamim</div>
+      <div style="font-size:13px;line-height:19px;color:#5B3DF5;font-weight:bold">Social Media Manager for Gaming &amp; Sports Brands</div>
+      <div style="font-size:12px;line-height:18px;color:#5B5B66">Top Rated on Upwork · 10 years in social media</div>
+      <div style="font-size:12px;line-height:18px;color:#5B5B66;padding-top:8px">
+        <a href="https://sahadatshamim.com" target="_blank" style="color:#141414;text-decoration:none">sahadatshamim.com</a>
+        &nbsp;·&nbsp; <a href="https://wa.me/8801626563040" target="_blank" style="color:#141414;text-decoration:none">WhatsApp +880 1626-563040</a>
+      </div>
+      <div style="font-size:12px;line-height:18px;padding-top:2px">
+        <a href="https://www.linkedin.com/in/sahadat-hossain-shamim/" target="_blank" style="color:#5B3DF5;text-decoration:none">LinkedIn</a>
+        &nbsp;·&nbsp; <a href="https://www.instagram.com/sahadathossainshamim/" target="_blank" style="color:#5B3DF5;text-decoration:none">Instagram</a>
+        &nbsp;·&nbsp; <a href="https://x.com/SahadatHShamim" target="_blank" style="color:#5B3DF5;text-decoration:none">X</a>
+        &nbsp;·&nbsp; <a href="https://www.facebook.com/sahadathossainshamim2/" target="_blank" style="color:#5B3DF5;text-decoration:none">Facebook</a>
+      </div>
+      <div style="font-size:12px;line-height:18px;padding-top:8px">
+        <a href="https://sahadatshamim.com/contact" target="_blank" style="color:#5B3DF5;font-weight:bold;text-decoration:none">Get a free social media audit &rarr;</a>
+      </div>
+    </td>
+  </tr>
+</table>
+<!-- SIGNATURE END -->
+  </div>
+
+  <button class="btn" id="copy" type="button">Copy signature</button><span id="ok" hidden>Copied</span>
+
+  <h2 style="font:700 20px Arial,sans-serif;margin:36px 0 8px">How to add it</h2>
+  <ol>
+    <li>Press <b>Copy signature</b>. If it doesn't work, select the signature above with the mouse and press Ctrl+C.</li>
+    <li>Open Hostinger Webmail, then <b>Settings</b> (gear icon) and <b>Signature</b>.</li>
+    <li>Click in the signature box and press Ctrl+V. Save.</li>
+    <li>Send yourself a test email to check it.</li>
+  </ol>
+</div>
+<script>
+{
+  const b=document.getElementById('copy'), ok=document.getElementById('ok'), sig=document.getElementById('sig');
+  b.addEventListener('click', async ()=>{
+    const html=sig.outerHTML, text=sig.innerText;
+    try{
+      await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);
+    }catch(e){
+      const r=document.createRange(); r.selectNode(sig); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+      try{document.execCommand('copy')}catch(_){}
+      s.removeAllRanges();
+    }
+    ok.hidden=false; setTimeout(()=>ok.hidden=true,2500);
+  });
+}
+</script>
+</body>
+</html>
